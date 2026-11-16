@@ -4,7 +4,7 @@ var W  = DB + '/blob/main/wiki/shared/';
 var WD = W + 'design-system/';
 
 var DATA = {
-  updated: '7 ต.ค. 2026',
+  updated: '16 พ.ย. 2026',
   roadmap: 'https://claude.ai/code/artifact/8cf346ea-80fb-4ade-a91d-2a459c66e097',
 
   nav: [
@@ -51,11 +51,11 @@ var DATA = {
     dv: {
       color: 'orange', icon: 'send', title: 'Deliver to Dev', tag: 'ตรวจ → แก้ไข → ยืนยันความพร้อม',
       skill: 'deliver-kit',
-      lede: 'ระบบตรวจ แก้ไข และสร้างหน้า Deliver ใน Figma ส่วน Checklist ฟอร์ม และสถานะ Designer เป็นผู้ทำ',
+      lede: 'ระบบตรวจ แก้ไข และวาง Deliver Card ใน Figma ส่วน Checklist Notes และสถานะ Designer เป็นผู้ทำ',
       docsHd: 'เอกสารอ้างอิง',
       docsLede: '',
       topics: [
-        { icon: 'folder', color: 'blue', t: 'Deliver Kit (Figma)', d: 'Checklist 7 ข้อ + ฟอร์ม + สถานะ', ext: 'https://www.figma.com/design/JB7nZD4KBOXX8q5QW3mucJ/-Master--Design-QA-Template?node-id=2027-2', up: 'publish 28 ก.ย. 2026' },
+        { icon: 'folder', color: 'blue', t: 'Deliver Card (Figma)', d: 'การ์ดส่งมอบ · Checklist 5 ข้อ · Library DesignOps Kit', ext: 'https://www.figma.com/design/JB7nZD4KBOXX8q5QW3mucJ/-Master--DesignOps-Kit?node-id=2104-2', up: 'v2 · 16 พ.ย. 2026' },
         { icon: 'doc', color: 'green', t: 'โครงสร้าง handoff doc', d: 'หัวข้อที่เอกสารต้องมี', ext: 'https://github.com/uxui-skl/design-brain/blob/main/templates/handoff-doc.md', up: 'design-brain' },
         { icon: 'target', color: 'purple', t: 'Design Rationale', d: 'เหตุผลการออกแบบสำหรับ Dev', wait: 'ยังไม่มีตัวอย่าง' }
       ],
@@ -139,11 +139,11 @@ var DATA = {
     'deliver-kit': {
       icon: 'send', color: 'orange', title: 'ส่งงานให้ Dev ทีละขั้น', cmd: 'deliver-kit',
       tag: 'คำสั่งเดียวครบ flow', sec: 'dv',
-      lede: '7 ขั้น ตั้งแต่ตรวจไฟล์ แก้ไข สร้างหน้า Deliver จนถึง Ready for Dev โดยเรียก ds-audit และ handoff อัตโนมัติ',
+      lede: '7 ขั้น ตั้งแต่ตรวจไฟล์ แก้ไข วาง Deliver Card จนถึง Ready for Dev โดยเรียก ds-audit และ handoff อัตโนมัติ',
       when: 'หลังออกแบบเสร็จ ก่อนส่งให้ Dev',
       type: 'พิมพ์ /deliver-kit พร้อมลิงก์ page หรือ frame · พิมพ์ "ต่อ" เมื่อทำขั้นของตนเสร็จ',
       modes: [
-        { m: 'พาเดินทั้ง flow', dflt: true, d: 'ขั้น 1-3 ระบบทำ (ตรวจ · แก้ไข · สร้างหน้า Deliver) · ขั้น 4-7 Designer ทำ (ตอบคำถาม · ติ๊ก · กรอก · เปลี่ยนสถานะ) · สถานะเก็บใน Figma จึงทำต่อภายหลังได้', w: 'เขียนไฟล์ Figma เฉพาะรายการที่เลือกแก้ + หน้า Deliver', wk: 'write' }
+        { m: 'พาเดินทั้ง flow', dflt: true, d: 'ขั้น 1-3 ระบบทำ (ตรวจ · แก้ไข · วาง Deliver Card) · ขั้น 4-7 Designer ทำ (ตอบคำถาม · ติ๊ก · เขียน Notes · เปลี่ยนสถานะ) · สถานะเก็บใน Figma จึงทำต่อภายหลังได้', w: 'เขียนไฟล์ Figma เฉพาะรายการที่เลือกแก้ + Deliver Card', wk: 'write' }
       ],
       prep: [
         { t: 'ลิงก์ page หรือ frame ของงานรอบนี้', w: 'ไม่ต้องทั้งไฟล์ · หากเป็น instance ระบบตรวจที่ master ให้' },
@@ -151,8 +151,8 @@ var DATA = {
         { t: 'Jira ticket (ถ้ามี)', w: 'ใช้เทียบกับ AC' }
       ],
       rules: [
-        'ไม่ติ๊ก Checklist ไม่กรอกฟอร์ม ไม่เปลี่ยน Status แทน Designer แม้ได้รับคำสั่ง',
-        'ต้องขอยืนยันก่อนสร้างหน้า Deliver และตำแหน่งที่วาง',
+        'ไม่ติ๊ก Checklist ไม่เขียน Notes ไม่เปลี่ยน Status แทน Designer แม้ได้รับคำสั่ง',
+        'ต้องขอยืนยันก่อนวาง Deliver Card เหนือ Section ของงาน',
         'หากขัดกับผลตรวจ แจ้งเตือนครั้งเดียวและเคารพการตัดสินใจ',
         'ขั้น 2 ข้ามได้ · ขั้น 4-7 ข้ามไม่ได้ แต่หยุดและกลับมาทำต่อได้'
       ],
@@ -221,7 +221,7 @@ var DATA = {
       type: 'พิมพ์ /handoff พร้อมลิงก์ Figma frame + Jira ticket (ถ้ามี)',
       modes: [
         { m: 'ตรวจความพร้อมส่ง', d: 'ตรวจ 3 หมวด: คุณภาพไฟล์ · ความครบถ้วน · ความพร้อมส่ง → Ready / Not Ready', w: 'แสดงผลใน chat', wk: 'read' },
-        { m: 'ร่าง handoff doc', dflt: true, d: 'ตรวจความพร้อมก่อน แล้วร่างเอกสารจาก spec + AC · ยังไม่เคยใช้งานจริง', w: 'เขียนลงหน้า Deliver ใน Figma + สำเนา .md', wk: 'write' }
+        { m: 'ร่าง handoff doc', dflt: true, d: 'ตรวจความพร้อมก่อน แล้วร่างเอกสารจาก spec + AC · ยังไม่เคยใช้งานจริง', w: 'เขียนลง Deliver Card ใน Figma + สำเนา .md', wk: 'write' }
       ],
       prep: [
         { t: 'ลิงก์ Figma frame + ขอบเขต', w: 'หน้าที่จะส่ง' },
@@ -233,12 +233,12 @@ var DATA = {
       rules: [
         'ต้องตรวจความพร้อมก่อนร่างเอกสารทุกครั้ง',
         'ผล Not Ready: แจ้งรายการที่ต้องแก้และหยุด',
-        'เขียนได้เฉพาะหน้า Deliver · การแก้ไฟล์ใช้ ds-audit mode แก้',
+        'เขียนได้เฉพาะ Deliver Card · การแก้ไฟล์ใช้ ds-audit mode แก้',
         'ไม่เปลี่ยน Status เป็น Ready for Dev แทน Designer',
         'ทุก handoff ต้องมี a11y requirement',
         'ทุก issue ต้องระบุ location'
       ],
-      proof: { ok: true, t: 'Mode เช็คใช้งานจริงแล้ว', d: 'ตรวจความพร้อม + บันทึกผลที่หน้า Deliver กับ B2C App My Course (28 ก.ย.) ผ่าน /deliver-kit · mode ร่าง handoff doc ยังไม่เคยใช้งาน' }
+      proof: { ok: true, t: 'Mode เช็คใช้งานจริงแล้ว', d: 'ตรวจความพร้อม + บันทึกผลกับ B2C App My Course (28 ก.ย. · v1) และ Deliver Card กับ MICA Teacher (16 พ.ย. · v2) ผ่าน /deliver-kit · mode ร่าง handoff doc ยังไม่เคยใช้งาน' }
     }
   }
 };

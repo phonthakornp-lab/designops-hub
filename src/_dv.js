@@ -3,8 +3,8 @@ DATA.sec.dv.docsHd = 'สิ่งที่ควรทราบ';
 DATA.sec.dv.docsLede = 'แนะนำให้อ่านเรียงจากซ้ายไปขวา';
 DATA.sec.dv.topics = [
   { id: 'dvhow', icon: 'book',   color: 'orange', t: 'วิธีการใช้งาน', d: '7 ขั้นตอน พร้อมภาพผลลัพธ์', up: 'playbook เต็ม' },
-  { id: 'dvcl',  icon: 'check',  color: 'green',  t: 'Checklist 7 ข้อ', d: 'ความหมายและที่มาของแต่ละข้อ', up: '7 ข้อ' },
-  { id: 'dvkit', icon: 'frame',  color: 'blue',   t: 'Deliver Kit (Figma)', d: 'องค์ประกอบหน้า Deliver และผู้รับผิดชอบ', up: 'publish 28 ก.ย. 2026' },
+  { id: 'dvcl',  icon: 'check',  color: 'green',  t: 'Checklist 5 ข้อ', d: 'ความหมายและที่มาของแต่ละข้อ', up: '5 ข้อ · 16 พ.ย. 2026' },
+  { id: 'dvkit', icon: 'frame',  color: 'blue',   t: 'Deliver Card (Figma)', d: 'องค์ประกอบการ์ดส่งมอบและผู้รับผิดชอบ', up: 'v2 · 16 พ.ย. 2026' },
   { id: 'dvrat', icon: 'target', color: 'purple', t: 'Design Rationale', d: 'เหตุผลการออกแบบพร้อมหลักฐาน', up: '/rationale · 3 ตัวอย่างจริง' }
 ];
 DATA.sec.dv.tools = ['deliver-kit', 'ds-audit', 'handoff'];
@@ -37,23 +37,23 @@ DATA.topic.dvhow = {
   blocks: [
     { k: 'kv', items: [
       { l: 'ใช้เมื่อ', v: 'ออกแบบเสร็จแล้ว <b>ก่อนส่งงานให้ dev</b>' },
-      { l: 'ผลลัพธ์', v: 'หน้า <b>📄 Deliver</b> ที่แสดง<b>ความพร้อมและรายการค้าง</b>' }
+      { l: 'ผลลัพธ์', v: '<b>Deliver Card</b> เหนือ Section ของงาน แสดง<b>ความพร้อมและรายการค้าง</b>' }
     ]},
 
     { k: 'h', t: 'ทำไมต้องมี' },
-    { k: 'why', p: 'ส่งเพียงลิงก์ Figma ไม่มีการตรวจความครบถ้วน dev ต้องตีความ<b>กรณีที่ไม่ได้ออกแบบ</b>เอง เช่น หน้า error หรือข้อความยาวเกิน', g: 'ตรวจความครบ<b>ก่อนส่ง</b> และให้ dev เห็นในไฟล์ว่างานพร้อมแค่ไหน อะไรยังค้าง', r: 'Checklist 7 ข้อพัฒนาจาก <b>10 ปัญหา</b>ที่หลุดถึงขั้น QA ของ B2C App' },
+    { k: 'why', p: 'ส่งเพียงลิงก์ Figma ไม่มีการตรวจความครบถ้วน dev ต้องตีความ<b>กรณีที่ไม่ได้ออกแบบ</b>เอง เช่น หน้า error หรือข้อความยาวเกิน', g: 'ตรวจความครบ<b>ก่อนส่ง</b> และให้ dev เห็นในไฟล์ว่างานพร้อมแค่ไหน อะไรยังค้าง', r: 'Checklist 5 ข้อครอบคลุม <b>10 ปัญหา</b>ที่หลุดถึงขั้น QA ของ B2C App' },
     { k: 'ba',
       no:  { t: 'แบบเดิม', items: ['ส่งลิงก์ Figma ให้ dev', 'ไม่มีการตรวจความครบถ้วน', '<b>dev ตีความเอง</b>ในกรณีที่ไม่ได้ออกแบบ', 'พบเป็น bug ในขั้น QA'] },
-      yes: { t: 'ใช้ Deliver Kit', items: ['ระบบตรวจไฟล์ก่อนส่ง', 'ตรวจตาม <b>Checklist 7 ข้อ</b>', 'พบสิ่งที่ขาด<b>ก่อน dev เริ่มงาน</b>', 'dev เห็นสถานะงานในไฟล์'] } },
-    { k: 'warn', t: '<b>กรณี B2C App</b> · QA พบ 10 ปัญหาจาก design ไม่ครบ เช่น ปุ่มถูกแถบล่าง Android บัง และจุดที่ dev ตอบว่า <b>"ตามดีไซน์ ไม่มีการแสดง"</b> · Checklist 7 ข้อพัฒนาจากกรณีเหล่านี้' },
+      yes: { t: 'ใช้ Deliver Kit', items: ['ระบบตรวจไฟล์ก่อนส่ง', 'ตรวจตาม <b>Checklist 5 ข้อ</b>', 'พบสิ่งที่ขาด<b>ก่อน dev เริ่มงาน</b>', 'dev เห็นสถานะงานในไฟล์'] } },
+    { k: 'warn', t: '<b>กรณี B2C App</b> · QA พบ 10 ปัญหาจาก design ไม่ครบ เช่น ปุ่มถูกแถบล่าง Android บัง และจุดที่ dev ตอบว่า <b>"ตามดีไซน์ ไม่มีการแสดง"</b> · Checklist พัฒนาจากกรณีเหล่านี้' },
 
-    { k: 'h', t: 'ผลลัพธ์: หน้า Deliver', d: 'ระบบสร้างหน้า <code>📄 Deliver - ชื่อ feature</code> ในไฟล์งาน ประกอบด้วย 4 ส่วน' },
-    { k: 'ovw', img: { src: 'IMG_DVPAGE_SRC', alt: 'หน้า Deliver ใน Figma มีลำดับขั้นตอน ป้าย Status card Audit Result, Deliver Form และ Handoff Checklist', cap: 'หน้า Deliver ก่อนกรอกข้อมูล' },
+    { k: 'h', t: 'ผลลัพธ์: Deliver Card', d: 'การ์ดใบเดียววางเหนือ Section ของงาน · แถบหัวเปลี่ยนสีตาม Status' },
+    { k: 'ovw', img: { src: 'IMG_DVPAGE_SRC', alt: 'Deliver Card สถานะ Ready for Dev มีส่วน Design Audit, Handoff Checklist 5 ข้อ และ Handoff Details', cap: 'Deliver Card (ตัวอย่าง)' },
       parts: [
-        { t: 'Audit Result', who: [['a', 'ระบบเขียน']], d: 'ผลตรวจ ความพร้อมส่ง และรายการที่ต้องแก้ไข' },
-        { t: 'Handoff Checklist', who: [['h', 'Designer ติ๊ก']], d: '7 ข้อที่ต้องตรวจก่อนส่ง' },
-        { t: 'Deliver Form', who: [['a', 'ระบบ'], ['h', 'Designer']], d: 'ผู้ออกแบบ วันที่ส่ง และ dev ผู้รับงาน' },
-        { t: 'Status', who: [['h', 'Designer กด']], d: 'สถานะงาน เช่น Ready for Dev = dev เริ่มงานได้' }
+        { t: 'Status', who: [['h', 'Designer กด']], d: 'สถานะงาน · Ready for Dev = dev เริ่มงานได้' },
+        { t: 'Design Audit', who: [['a', 'ระบบเขียน']], d: 'ผลตรวจรายหมวด รายการที่แก้ไขแล้วและคงค้าง' },
+        { t: 'Handoff Checklist', who: [['h', 'Designer ติ๊ก']], d: '5 ข้อ · ข้อที่ยังไม่ผ่านต้องระบุเหตุผล' },
+        { t: 'Handoff Details', who: [['a', 'ระบบ'], ['h', 'Designer']], d: 'Jira ticket · Figma link · Notes' }
       ] },
 
     { k: 'h', t: 'เริ่มใช้งาน', d: 'พิมพ์คำสั่งใน Claude Code (design-brain) พร้อมลิงก์ page หรือ frame ของงานรอบนี้ · จบแต่ละขั้นให้พิมพ์ "ต่อ"' },
@@ -65,7 +65,6 @@ DATA.topic.dvhow = {
 
     { k: 'h', t: '7 ขั้นตอน', d: 'ระบบทำ 3 ขั้นแรก Designer ทำ 4 ขั้นหลัง · <b>ปิด chat แล้วทำต่อได้ด้วยคำสั่งเดิม</b>' },
     { k: 'flow', svg: FLOW_DV, cap: 'ภาพรวม 7 ขั้นตอน' },
-    { k: 'video', src: 'assets/deliver-kit.mp4', poster: 'assets/deliver-kit-poster.jpg', cap: 'วิดีโอตัวอย่าง B2C App หน้า Home · 1:27 นาที · ไม่มีเสียง · บันทึกจาก VS Code ใช้ใน Claude app ได้เช่นเดียวกัน · ขั้น 5–7 แสดงเป็นคำอธิบาย' },
 
     { k: 'srow', n: 1, t: 'ตรวจไฟล์', who: [WA], dl: [
         ['สิ่งที่ตรวจ', '<ul><li><b>Hardcode</b> สีหรือฟอนต์ที่ไม่ใช้ token / style</li><li><b>Detach</b> component ที่แยกจาก Design System</li><li><b>ชื่อ layer ค่า default</b> เช่น Frame 1597884708</li></ul>'],
@@ -80,58 +79,58 @@ DATA.topic.dvhow = {
         ['ข้ามได้', 'หากต้องการแก้ไขเองภายหลัง']
       ], html: DVCHAT2, cap: 'ตัวอย่างรายการให้เลือก' },
 
-    { k: 'srow', n: 3, t: 'สร้างหน้า Deliver', who: [WA], dl: [
-        ['ระบบถาม', 'ตำแหน่งวางหน้า Deliver'],
-        ['ระบบทำ', 'สร้างหน้าและบันทึกผลลง <b>Audit Result</b>'],
-        ['การอ่านผล', '<ul><li><b>Overall</b> Ready หรือ Not Ready</li><li><b>ต้องแก้</b> รายการที่ผิดจริง</li><li><b>ต้องถาม</b> ประเด็นที่ Designer ต้องตอบในขั้น 4</li></ul>']
-      ], img: { src: 'IMG_DVAUDIT_SRC', alt: 'Card Audit Result แสดง Overall Not Ready รายการที่ผ่าน ต้องแก้ 3 ข้อ และต้องถาม 2 ข้อ', cap: 'ผลตรวจจริงของหน้า My Course' } },
+    { k: 'srow', n: 3, t: 'วาง Deliver Card', who: [WA], dl: [
+        ['ระบบถาม', 'ยืนยันก่อนวางการ์ดเหนือ Section ของงาน'],
+        ['ระบบทำ', 'วางการ์ด (Draft · 0/5) และบันทึกผลในส่วน <b>Design Audit</b> พร้อมกรอกชื่องาน Jira ticket และ Figma link'],
+        ['การอ่านผล', '<ul><li><b>ผลรวม</b> Passed หรือรายการที่ต้องแก้</li><li><b>Badge 4 หมวด</b> Detached · Color · Spacing · Typography</li><li><b>คงค้าง / ต้องถาม</b> ประเด็นที่ Designer ต้องตอบในขั้น 4</li></ul>']
+      ], img: { src: 'IMG_DVAUDIT_SRC', alt: 'ส่วน Design Audit ของการ์ด แสดง Passed และ badge 4 หมวดเป็น 0', cap: 'ส่วน Design Audit (ตัวอย่าง)' } },
 
     { k: 'srow', n: 4, t: 'ตอบคำถาม', who: [WH], mine: true, dl: [
         ['ดำเนินการที่', 'Chat'],
-        ['ตัวอย่าง', '"ไม่มีหน้า error ตั้งใจหรือไม่" → "ใช้หน้า error กลางของแอป" · ระบบอัปเดต Audit Result']
+        ['ตัวอย่าง', '"ไม่มีหน้า error ตั้งใจหรือไม่" → "ใช้หน้า error กลางของแอป" · ระบบอัปเดตส่วน Design Audit']
       ] },
 
     { k: 'srow', n: 5, t: 'ติ๊ก Handoff Checklist', who: [WH], mine: true, dl: [
-        ['ดำเนินการที่', 'หน้า Deliver ติ๊กเฉพาะข้อที่ครบแล้ว'],
-        ['หมายเหตุ', 'ข้อ 1-2 ติ๊กไว้ล่วงหน้า หากไม่ตรงกับงาน ระบบจะเตือน']
-      ], extra: '<div class="bub"><div class="bh">ตัวอย่างข้อความจากระบบ</div><p>ติ๊กแล้ว 5/7 เหลือข้อ 4 และ 7</p><p>พิมพ์ "ต่อ" เพื่อไปขั้นถัดไป</p></div>',
-      img: { src: 'IMG_DVCHECK_SRC', alt: 'Handoff Checklist 7 ข้อ ติ๊กแล้ว 5 ข้อ', cap: 'ติ๊กแล้ว 5/7' } },
+        ['ดำเนินการที่', 'Deliver Card ติ๊กเฉพาะข้อที่ครบแล้ว'],
+        ['ข้อที่ยังไม่ผ่าน', 'เปิด <b>Reason?</b> แล้วระบุเหตุผล เช่น Responsive จะดำเนินการในรอบถัดไป · ระบบสรุปผลตรวจที่เกี่ยวกับแต่ละข้อให้ก่อนติ๊ก']
+      ], extra: '<div class="bub"><div class="bh">ตัวอย่างข้อความจากระบบ</div><p>ติ๊กแล้ว 3/5 ข้อ 4 ยังไม่ติ๊กและยังไม่ระบุเหตุผล</p><p>พิมพ์ "ต่อ" เพื่อไปขั้นถัดไป</p></div>',
+      img: { src: 'IMG_DVCHECK_SRC', alt: 'Handoff Checklist 5 ข้อ ติ๊กแล้ว 4 ข้อ ข้อ Breakpoint ระบุเหตุผล', cap: 'ติ๊กแล้ว 4/5 พร้อมเหตุผลของข้อที่ยังไม่ผ่าน' } },
 
-    { k: 'srow', n: 6, t: 'กรอก Deliver Form', who: [WH], mine: true, dl: [
-        ['ดำเนินการที่', 'หน้า Deliver'],
-        ['ระบบกรอกให้', 'Feature และ Figma link'],
-        ['ข้อสังเกต', 'ช่องที่มี <code>[ ]</code> = <b>ยังไม่กรอก</b> ลบข้อความในวงเล็บก่อนพิมพ์ · ช่อง "เว้นได้" ไม่บังคับ']
-      ], img: { src: 'IMG_DVFORM_SRC', alt: 'Deliver Form กรอกแล้วเกือบครบ เหลือช่อง Dev ที่รับงานที่ยังมีวงเล็บ', cap: 'ช่องที่มีวงเล็บ = ยังไม่กรอก' } },
+    { k: 'srow', n: 6, t: 'เขียน Notes', who: [WH], mine: true, dl: [
+        ['ดำเนินการที่', 'ส่วน Handoff Details ของการ์ด'],
+        ['ระบบกรอกให้', 'Jira ticket และ Figma link'],
+        ['Notes', 'สิ่งที่ dev ต้องระวัง · ผู้รับงานและ Sprint ดูได้จาก Jira ticket']
+      ], img: { src: 'IMG_DVFORM_SRC', alt: 'ส่วน Handoff Details มี Jira ticket, Figma link และ Notes', cap: 'Handoff Details (ตัวอย่าง)' } },
 
     { k: 'srow', n: 7, t: 'เปลี่ยน Status', who: [['h', 'Designer กด']], mine: true, dl: [
-        ['ดำเนินการที่', 'ป้าย Status → แผงขวา → ค่า state'],
+        ['ดำเนินการที่', 'เลือก Deliver Card → แผงขวา → ค่า Status · และ Mark as ready for dev ที่ Section ใน Dev Mode'],
         ['การเลือก', '<b>Ready for Dev</b> dev เริ่มงานได้<br><b>Changes Requested</b> มีรายการต้องแก้<br><b>In Review</b> รอตรวจทาน<br><b>Draft</b> ระหว่างดำเนินการ']
-      ], extra: '<div class="snote">หากจำเป็นต้องส่งทั้งที่มีรายการค้าง ให้ระบุในช่อง "หมายเหตุ"</div>',
-      img: { src: 'IMG_DVSTATUS_SRC', alt: 'ป้าย Status 4 แบบ Draft, In Review, Ready for Dev และ Changes Requested', cap: 'Status 4 แบบ' } },
+      ], extra: '<div class="snote">หากจำเป็นต้องส่งทั้งที่มีรายการค้าง ให้ระบุเหตุผลในข้อนั้น และเขียนใน Notes</div>',
+      img: { src: 'IMG_DVSTATUS_SRC', alt: 'Deliver Card 4 สถานะ Draft, Ready for Dev, In Review และ Changes Requested', cap: 'Status 4 แบบ · การ์ดใหม่เริ่มที่ Draft' } },
 
-    { k: 'h', t: 'สิ่งที่ระบบไม่ทำแทน', d: 'หน้า Deliver คือการยืนยันของ Designer ระบบจึงไม่ดำเนินการแทน' },
+    { k: 'h', t: 'สิ่งที่ระบบไม่ทำแทน', d: 'Deliver Card คือการยืนยันของ Designer ระบบจึงไม่ดำเนินการแทน' },
     { k: 'nolist', items: [
       '<b>ไม่ติ๊ก Checklist</b>',
       '<b>ไม่เปลี่ยน Status</b>',
-      '<b>ไม่กรอกช่องที่ Designer ต้องกรอก</b> เช่น ชื่อ dev',
+      '<b>ไม่เขียน Notes และเหตุผลของข้อที่ยังไม่ผ่านแทน Designer</b>',
       '<b>ไม่แก้ไขงานออกแบบ</b> นอกจากรายการที่เลือกในขั้น 2'
     ]},
 
-    { k: 'h', t: 'ข้อผิดพลาดที่พบบ่อย', d: 'จากการทดสอบ 28 ก.ย. 2026' },
+    { k: 'h', t: 'ข้อผิดพลาดที่พบบ่อย', d: 'จากการทดสอบ 28 ก.ย. และ 16 พ.ย. 2026' },
     { k: 'table', head: ['ปัญหา', 'วิธีแก้'], rows: [
       ['ตั้ง Ready for Dev ทั้งที่ยังไม่พร้อม<small>ระบบไม่ป้องกัน เพราะเป็นการยืนยันของ Designer</small>', 'ใช้ <b>Changes Requested</b> หรือระบุในหมายเหตุ'],
-      ['พิมพ์ต่อท้ายข้อความในวงเล็บ<small>เช่น "ชื่อ test"</small>', 'ลบข้อความใน <code>[ ]</code> ก่อนพิมพ์'],
-      ['ติ๊กข้อ 1-2 โดยไม่ตรวจสอบ<small>งานทดสอบไม่มี annotation</small>', 'อ่านคำเตือนของระบบก่อนไปต่อ'],
-      ['หน้า Deliver เก่าแสดงข้อความเดิม', 'Figma → Assets → Libraries → <b>Update</b>']
+      ['ข้อที่ยังไม่ผ่านไม่มีเหตุผล<small>dev ไม่รู้ว่าขาดอะไร</small>', 'เปิด <b>Reason?</b> ในข้อนั้นแล้วระบุเหตุผล'],
+      ['ติ๊กโดยไม่ดูผลตรวจ<small>เช่น ข้อ 1 ทั้งที่ Design Audit ยังไม่ผ่าน</small>', 'อ่านสรุปของระบบก่อนติ๊ก'],
+      ['ไฟล์ที่เคยใช้หน้า Deliver แบบเดิม', 'ใช้ต่อได้ · รอบส่งถัดไปให้วาง Deliver Card แทน']
     ]},
 
     { k: 'h', t: 'คำถามที่พบบ่อย' },
     { k: 'faq', items: [
       { q: 'ต้องใช้กับทุก feature หรือไม่', a: 'ยังไม่บังคับในช่วงทดลองใช้ แนะนำให้ทดลองกับงาน 1 ชิ้นในรอบนี้และแจ้งปัญหาที่พบ' },
-      { q: 'กลับมาทำต่อหลังปิด chat ได้หรือไม่', a: 'ได้ พิมพ์ <code>/deliver-kit</code> พร้อมลิงก์เดิม ระบบจะทำต่อจากขั้นที่ค้างตามหน้า Deliver' },
+      { q: 'กลับมาทำต่อหลังปิด chat ได้หรือไม่', a: 'ได้ พิมพ์ <code>/deliver-kit</code> พร้อมลิงก์เดิม ระบบจะทำต่อจากขั้นที่ค้างตาม Deliver Card' },
       { q: 'ควรแนบลิงก์ทั้งไฟล์หรือไม่', a: 'ไม่ควร ให้แนบเฉพาะ page หรือ frame ของงานรอบนี้ การแนบทั้งไฟล์ทำให้ระบบตรวจหน้าเก่าและหน้าทดลองด้วย ผลจึงคลาดเคลื่อนและใช้เวลานาน' },
       { q: 'หน้างานเป็น instance ของ component จากหน้าอื่น', a: 'ระบบตรวจที่ master component และระบุหน้าที่ตรวจ · แก้ไขที่ master' },
-      { q: 'ต้องแก้ไขทุกข้อก่อนส่งหรือไม่', a: 'ไม่จำเป็น ให้ตั้ง Status เป็น Changes Requested หรือระบุในหมายเหตุ · ส่งรอบใหม่ให้เพิ่มเลขในช่อง "รอบที่"' },
+      { q: 'ต้องแก้ไขทุกข้อก่อนส่งหรือไม่', a: 'ไม่จำเป็น ให้ตั้ง Status เป็น Changes Requested หรือระบุในหมายเหตุ · ส่งรอบใหม่ให้เพิ่มเลขรอบที่ในบรรทัดหัวการ์ด' },
       { q: 'หลัง dev พัฒนาเสร็จต้องทำอะไรต่อ', a: 'ใช้ <code>/qa-check</code> เทียบงาน dev กับ design (หมวด Design QA)' }
     ]}
   ]
@@ -139,53 +138,59 @@ DATA.topic.dvhow = {
 
 DATA.topic.dvcl = {
   parent: 'dv', color: 'green', icon: 'check',
-  title: 'Checklist 7 ข้อ', tag: 'ความหมายของแต่ละข้อ',
-  lede: 'ทุกข้อมาจากปัญหาที่เคยหลุดถึง dev หรือ QA · จำกัด 7 ข้อเพื่อให้ใช้งานได้จริง',
+  title: 'Checklist 5 ข้อ', tag: 'ความหมายของแต่ละข้อ',
+  lede: 'ทุกข้อมาจากปัญหาที่เคยหลุดถึง dev หรือ QA · ลดจาก 7 ข้อเหลือ 5 ข้อเมื่อ 16 พ.ย. 2026',
   blocks: [
+    { k: 'img', src: 'IMG_DVCHECK_SRC', alt: 'Handoff Checklist 5 ข้อในการ์ด', cap: 'Handoff Checklist ใน Deliver Card' },
     { k: 'table', head: ['#', 'ข้อ', 'เกณฑ์'], rows: [
-      ['1', '<b>Annotation ครบ</b>', 'ทุกจุดที่กดได้มีคำอธิบายผลการกด'],
-      ['2', '<b>Edge case ครบ</b>', 'ออกแบบกรณีผิดปกติ เช่น ไม่มีข้อมูล โหลดไม่สำเร็จ ออฟไลน์<small>รวมถึงปุ่มที่ต้องซ่อน</small>'],
-      ['3', '<b>States ครบ</b>', 'ปุ่มและช่องกรอกมีครบทุก state<small>default / hover / active / disabled</small>'],
-      ['4', '<b>ไม่ detach / ไม่ hardcode</b>', 'ผลตรวจขั้น 1 ไม่มีรายการต้องแก้'],
-      ['5', '<b>Breakpoint ครบ</b>', 'ครบทุกขนาดจอที่ส่งรอบนี้'],
-      ['6', '<b>Safe area</b>', 'เนื้อหาและปุ่มไม่ถูกแถบระบบบัง เช่น แถบล่าง Android ขอบล่าง iOS'],
-      ['7', '<b>ค่าที่ dev ต้องเดา</b>', 'ระบุให้ครบ เช่น จำนวนตัวอักษรสูงสุด วิธีตัดข้อความ<small>หากไม่แสดง ให้ระบุว่า "ไม่แสดง" ห้ามเว้นว่าง</small>']
+      ['1', '<b>ใช้ Design System ครบถ้วน</b>', 'ไม่มี Detached component หรือ Hardcoded value<small>ผ่าน Design Audit</small>'],
+      ['2', '<b>ออกแบบครบทุก Data state</b>', 'Empty · Partial data · Loading · Error<small>รวมถึงปุ่มที่ต้องซ่อนหรือปิดใช้งาน</small>'],
+      ['3', '<b>วาง Flow ตามโครงสร้างมาตรฐาน</b>', 'หน้าจอเป็น Instance ของ Page component · มี Section Label และ Page Label · แยกเคส Validate / Empty ออกจาก Flow หลัก'],
+      ['4', '<b>ครอบคลุมทุก Breakpoint ใน Scope</b>', 'ระบุ Breakpoint ที่อยู่นอก Scope<small>Mobile app ต้องไม่ถูก System bar บดบัง (Safe area)</small>'],
+      ['5', '<b>มี Annotation note ใต้หน้าจอที่มีเงื่อนไขเพิ่มเติม</b>', 'เงื่อนไขการแสดงผล · Max length · ลำดับ Dialog<small>สิ่งที่ตั้งใจไม่แสดงต้องระบุว่า "ไม่แสดง"</small>']
     ]},
-    { k: 'note', t: '<b>ข้อ 1-2 ติ๊กไว้ล่วงหน้า</b> แต่เป็นข้อที่ถูกข้ามง่ายที่สุด <code>/deliver-kit</code> จึงเทียบกับผลตรวจและเตือนหากไม่ตรง' },
-    { k: 'h', t: 'ที่มาของข้อ 6-7', d: 'เพิ่มเมื่อ 17 ส.ค. 2026' },
-    { k: 'p', t: 'การเทียบ Design QA กับ bug ใน build เดียวกันของ B2C App พบปัญหาด้าน design 10 เรื่อง ซึ่ง<b>checklist 5 ข้อเดิมไม่ครอบคลุมเลย</b>' },
+    { k: 'note', t: '<b>การ์ดใหม่ไม่ติ๊กมาให้สักข้อ</b> · ข้อที่ยังไม่ผ่านส่งได้ แต่ต้องระบุเหตุผลในการ์ด เพื่อให้ dev เห็นว่าขาดอะไร' },
+    { k: 'h', t: 'เปลี่ยนจาก 7 ข้อ', d: '16 พ.ย. 2026' },
+    { k: 'table', head: ['เดิม', 'ตอนนี้'], rows: [
+      ['States ครบ (default / hover / active / disabled)', 'ตัดออก · state มากับ component ของ Design System'],
+      ['Safe area', 'รวมในข้อ 4 Breakpoint'],
+      ['Annotation ครบ + ค่าที่ dev ต้องเดา', 'รวมเป็นข้อ 5 Annotation note'],
+      ['-', 'เพิ่มข้อ 3 วาง Flow ตามโครงสร้างมาตรฐาน']
+    ]},
+    { k: 'h', t: 'ที่มาจากกรณีจริง', d: 'B2C App · เทียบ Design QA กับ bug ใน build เดียวกัน' },
     { k: 'table', head: ['ข้อ', 'ตรวจพบ', 'กรณีจริง'], rows: [
-      ['6 Safe area', '2', 'หน้าหลักสูตรและปุ่มรีวิวถูกแถบล่าง Android บัง'],
-      ['7 ค่าที่ dev ต้องเดา', '4', 'max length · ปุ่มกลับ · modal ซ้อน · ส่วนที่ dev ตอบว่า "ตามดีไซน์ ไม่มีการแสดง"'],
-      ['2 (ขยายขอบเขต)', '2', 'ไม่มีภาพ default เมื่อคอร์สไม่มีรูป · ปุ่มรีวิวยังแสดงขณะออฟไลน์']
+      ['4 Breakpoint (Safe area)', '2', 'หน้าหลักสูตรและปุ่มรีวิวถูกแถบล่าง Android บัง'],
+      ['5 Annotation note', '4', 'max length · ปุ่มกลับ · modal ซ้อน · ส่วนที่ dev ตอบว่า "ตามดีไซน์ ไม่มีการแสดง"'],
+      ['2 Data state', '2', 'ไม่มีภาพ default เมื่อคอร์สไม่มีรูป · ปุ่มรีวิวยังแสดงขณะออฟไลน์']
     ]},
     { k: 'h', t: 'คำศัพท์' },
     { k: 'table', head: ['คำ', 'หมายถึง'], rows: [
       ['<code>hardcode</code>', 'ใส่ค่าสีหรือฟอนต์โดยตรงแทน token / style'],
       ['<code>detach</code>', 'แยก component จาก Design System ทำให้ไม่อัปเดตตาม DS'],
       ['<code>instance</code> / <code>master</code>', 'instance คือสำเนาที่นำไปใช้ master คือต้นฉบับ แก้ที่ master มีผลทุก instance'],
-      ['<code>placeholder</code>', 'ข้อความตัวอย่างในช่องที่ยังไม่กรอก อยู่ในวงเล็บ <code>[ ]</code>']
+      ['<code>Data state</code>', 'สภาพของข้อมูลบนหน้าจอ เช่น ว่าง โหลดอยู่ ผิดพลาด']
     ]}
   ]
 };
 
 DATA.topic.dvkit = {
   parent: 'dv', color: 'blue', icon: 'frame',
-  title: 'Deliver Kit (Figma)', tag: 'หน้า Deliver · 4 ส่วน',
-  lede: 'library ใน Figma ที่ /deliver-kit ใช้สร้างหน้า Deliver โดยไม่ต้องคัดลอกเอง',
+  title: 'Deliver Card (Figma)', tag: 'การ์ดใบเดียว · 4 ส่วน',
+  lede: 'component ใน Library DesignOps Kit ที่ /deliver-kit ใช้วางการ์ดส่งมอบเหนือ Section ของงาน',
   blocks: [
     { k: 'link', items: [
-      { icon: 'frame', color: 'blue', t: 'Deliver Kit · Figma', d: 'ต้นฉบับ Checklist, ฟอร์ม และ Status · ไฟล์ Design QA master', to: 'https://www.figma.com/design/JB7nZD4KBOXX8q5QW3mucJ/-Master--Design-QA-Template?node-id=2027-2', up: 'publish 28 ก.ย. 2026' }
+      { icon: 'frame', color: 'blue', t: 'DesignOps Kit · Figma', d: 'Library กลาง · Deliver Kit มีหน้า Onboard (วิธีใช้) และ Example (ตัวอย่าง)', to: 'https://www.figma.com/design/JB7nZD4KBOXX8q5QW3mucJ', up: 'v2 · 16 พ.ย. 2026' }
     ]},
-    { k: 'img', src: 'IMG_DVPAGE_SRC', alt: 'หน้า Deliver ใน Figma มีลำดับขั้นตอน ป้าย Status card Audit Result, Deliver Form และ Handoff Checklist', cap: 'หน้า Deliver ก่อนกรอกข้อมูล' },
+    { k: 'img', src: 'IMG_DVSTATUS_SRC', alt: 'Deliver Card 4 สถานะ', cap: 'Deliver Card 4 สถานะ · แถบหัวและ badge เปลี่ยนสีตามสถานะ' },
     { k: 'table', head: ['ส่วน', 'รายละเอียด', 'ผู้รับผิดชอบ'], rows: [
-      ['Audit Result', 'ผลตรวจ ความพร้อมส่ง และรายการที่ต้องแก้ไข<small>เป็น frame ไม่ใช่ component เพื่อให้ระบบเขียนได้</small>', 'ระบบ'],
-      ['Handoff Checklist', '7 ข้อที่ต้องตรวจก่อนส่ง', 'Designer'],
-      ['Deliver Form', 'ผู้ออกแบบ วันที่ส่ง dev ผู้รับงาน<small>ระบบกรอก Feature และ Figma link</small>', 'ระบบ + Designer'],
-      ['Status', 'Draft · In Review · Ready for Dev · Changes Requested', 'Designer']
+      ['Status', 'Draft · In Review · Ready for Dev · Changes Requested<small>การ์ดใหม่เริ่มที่ Draft</small>', 'Designer'],
+      ['Design Audit', 'ผลรวม · badge 4 หมวด · แก้ไขแล้ว / คงค้าง', 'ระบบ'],
+      ['Handoff Checklist', '5 ข้อ · ข้อที่ยังไม่ผ่านต้องระบุเหตุผล', 'Designer'],
+      ['Handoff Details', 'Jira ticket · Figma link · Notes<small>ระบบกรอก Jira ticket และ Figma link</small>', 'ระบบ + Designer']
     ]},
-    { k: 'warn', t: '<b>ไฟล์ที่เคยใช้ Deliver Kit ไม่อัปเดตอัตโนมัติ</b> · ไปที่ Figma → Assets → Libraries → Update' },
-    { k: 'note', t: '<b>Status เป็น component ไม่ใช่ text</b> · จึงนับงาน Ready for Dev ได้อัตโนมัติโดยไม่ต้องทำรายงาน' }
+    { k: 'warn', t: '<b>เปิดใช้ Library</b> · Figma → Assets → Libraries → เปิดใช้ <b>[Master] DesignOps Kit</b>' },
+    { k: 'note', t: '<b>Status เป็น property ของ component</b> · นับงาน Ready for Dev ได้อัตโนมัติ โดยนับคู่กับ Checklist และ Design Audit' },
+    { k: 'note', t: '<b>หน้า Deliver แบบเดิม (v1)</b> เลิกใช้ในงานใหม่ ไฟล์ที่มีอยู่ยังแสดงผลตามปกติ' }
   ]
 };
 

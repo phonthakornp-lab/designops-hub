@@ -86,7 +86,7 @@ b = ''.join([
     pill(mid, O[1]+H//2, 'issue ที่มาจาก component → แก้ที่ Design System', w=340),
     node(X[0], Y, 'user', 'ink', 'ออกแบบ', 'งานในไฟล์ Figma'),
     node(R[0], R[1], 'target', 'purple', 'Design Rationale', 'เหตุผล + หลักฐาน', '/rationale', '#/dv/dvrat'),
-    node(X[1], Y, 'send', 'orange', 'Deliver to Dev', 'เช็ค 7 ข้อก่อนส่ง', '/deliver-kit', '#/dv'),
+    node(X[1], Y, 'send', 'orange', 'Deliver to Dev', 'เช็ค 5 ข้อก่อนส่ง', '/deliver-kit', '#/dv'),
     node(X[2], Y, 'code', 'gray', 'Dev พัฒนา', 'staging / preprod'),
     node(X[3], Y, 'check', 'green', 'Design QA', 'เทียบ build กับ design', '/qa-check', '#/qa'),
     node(O[0], O[1], 'table', 'green', 'Board + Sheet', 'issue สำหรับ dev'),
@@ -120,8 +120,8 @@ F['QA'] = svg('fq', 1084, 450, 'Design QA: ส่ง URL หรือ board ท�
 # ---------- Deliver to Dev: 7 ขั้น ----------
 SW, SH, G = 140, 100, 22
 xs = [24 + i * (SW + G) for i in range(7)]; Y = 96
-steps = [('ตรวจไฟล์', 'ผลเป็นตารางใน chat'), ('แก้ไข', 'เฉพาะข้อที่เลือก'), ('สร้างหน้า Deliver', 'Audit Result'),
-         ('ตอบคำถาม', 'ตอบใน chat'), ('ติ๊ก Checklist', '7 ข้อ'), ('กรอก Form', 'ผู้ออกแบบ · ผู้รับงาน'), ('เปลี่ยน Status', 'Ready for Dev')]
+steps = [('ตรวจไฟล์', 'ผลเป็นตารางใน chat'), ('แก้ไข', 'เฉพาะข้อที่เลือก'), ('วาง Deliver Card', 'Design Audit'),
+         ('ตอบคำถาม', 'ตอบใน chat'), ('ติ๊ก Checklist', '5 ข้อ'), ('เขียน Notes', 'สิ่งที่ dev ต้องระวัง'), ('เปลี่ยน Status', 'Ready for Dev')]
 def snode(i, x, y, who):
     col = 'cta' if who == 'ระบบ' else 'orange'
     t, ink = C[col]
