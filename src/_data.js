@@ -13,6 +13,7 @@ var DATA = {
     { id: 'ds', icon: 'palette', label: 'Design System' },
     { id: 'qa', icon: 'check',   label: 'Design QA' },
     { id: 'dv', icon: 'send',    label: 'Deliver to Dev' },
+    { id: 'fs', icon: 'layers',  label: 'File Structure' },
     { sep: 'เครื่องมือ' },
     { id: 'tools', icon: 'wrench', label: 'เครื่องมือ (Claude)' },
     { sep: 'ทีม' },

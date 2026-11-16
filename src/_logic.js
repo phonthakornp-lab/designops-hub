@@ -71,7 +71,7 @@ function lockBox(l) {
 
 /* ---------- Overview ---------- */
 function viewHome() {
-  var secs = ['ds', 'qa', 'dv'];
+  var secs = ['ds', 'qa', 'dv', 'fs'];
   var open = 0, total = 0;
   secs.forEach(function (k) {
     DATA.sec[k].topics.forEach(function (t) { total++; if (!t.wait) open++; });
