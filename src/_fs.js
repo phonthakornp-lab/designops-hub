@@ -29,6 +29,7 @@ DATA.topic.fshow = {
 
     { k: 'h', t: 'เริ่มใช้งาน', d: 'พิมพ์คำสั่งใน Claude Code (design-brain) พร้อมลิงก์ Section หรือ page ของ Flow' },
     { k: 'code', t: '/flow-draw <ลิงก์ Figma ของ Flow>' },
+    { k: 'note', t: '<b>พิมพ์ภาษาปกติได้</b> เช่น "วาง flow ให้หน่อย" หรือ "เช็ค flow ก่อนส่ง dev" <b>พร้อมลิงก์ Figma</b> ระบบจะเลือกคำสั่งให้ · ต้องเปิด Claude ใน design-brain' },
     { k: 'kv', items: [
       { l: 'ต้องมี', v: '<b>Figma MCP</b> (ติดตั้งด้วย <code>/mcp-setup</code>) · ไฟล์งาน<b>เปิดใช้ Library DesignOps Kit</b>' },
       { l: 'เพิ่มเติม', v: '<b>PRD หรือ Jira ticket</b> เพื่อใช้เขียน Note ตามเงื่อนไขจริง' }
