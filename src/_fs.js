@@ -5,9 +5,71 @@ DATA.sec.fs = {
   docsHd: 'หัวข้อในหมวดนี้',
   docsLede: 'แนะนำให้อ่านเรียงจากซ้ายไปขวา',
   topics: [
+    { id: 'fshow', icon: 'book', color: 'orange', t: 'วิธีการใช้งาน', d: '3 คำสั่ง ตั้งแต่วิเคราะห์จนตรวจ Flow', up: '16 พ.ย. 2026' },
     { id: 'fsfile', icon: 'folder', color: 'purple', t: 'โครงสร้างไฟล์ Figma', d: 'ลำดับหน้า · รหัสเมนู · สิ่งที่อยู่ในหน้างาน', up: '16 พ.ย. 2026' },
     { id: 'fsflow', icon: 'layers', color: 'blue', t: 'โครงสร้าง Flow', d: 'Section · Page Label · เส้น · สีแยกเคส · Note', up: '16 พ.ย. 2026' },
     { id: 'fskit', icon: 'box', color: 'green', t: 'DesignOps Kit', d: 'Library กลาง: Design QA · Deliver Kit · Flow Kit', up: '16 พ.ย. 2026' }
+  ]
+};
+
+var FSW_A = ['a', 'ระบบทำ'], FSW_H = ['h', 'Designer ทำ'];
+
+DATA.topic.fshow = {
+  parent: 'fs', color: 'orange', icon: 'book',
+  title: 'วิธีการใช้งาน', tag: 'Flow · 3 คำสั่ง',
+  lede: 'วิเคราะห์ วาด และตรวจ Flow ให้ตรงโครงสร้างมาตรฐาน ด้วยคำสั่งใน Claude',
+  blocks: [
+    { k: 'kv', items: [
+      { l: 'ใช้เมื่อ', v: 'เริ่มวาง Flow ของ feature ใหม่ หรือ<b>ตรวจ Flow ก่อนส่งงานให้ dev</b>' },
+      { l: 'ผลลัพธ์', v: 'Flow ในไฟล์ Figma ที่มี<b>ป้ายจอ เส้น สีแยกเคส และ Note</b> ตามโครงสร้างมาตรฐาน' }
+    ]},
+
+    { k: 'h', t: 'ทำไมต้องมี' },
+    { k: 'why', p: 'แต่ละคนวาง Flow คนละแบบ dev ต้องเดาว่าจอไหนต่อจากจอไหน และเคสผิดปกติอยู่ตรงไหน', g: 'ทุกทีมวาง Flow <b>โครงเดียวกัน</b> เปิดไฟล์ของใครก็อ่านได้ทันที', r: 'ใช้คู่กับ Handoff Checklist ข้อ 3 <b>วาง Flow ตามโครงสร้างมาตรฐาน</b>' },
+
+    { k: 'h', t: 'เริ่มใช้งาน', d: 'พิมพ์คำสั่งใน Claude Code (design-brain) พร้อมลิงก์ Section หรือ page ของ Flow' },
+    { k: 'code', t: '/flow-draw <ลิงก์ Figma ของ Flow>' },
+    { k: 'kv', items: [
+      { l: 'ต้องมี', v: '<b>Figma MCP</b> (ติดตั้งด้วย <code>/mcp-setup</code>) · ไฟล์งาน<b>เปิดใช้ Library DesignOps Kit</b>' },
+      { l: 'เพิ่มเติม', v: '<b>PRD หรือ Jira ticket</b> เพื่อใช้เขียน Note ตามเงื่อนไขจริง' }
+    ]},
+
+    { k: 'h', t: '4 ขั้นตอน', d: 'ระบบทำ 3 ขั้นด้วย 3 คำสั่ง Designer ยืนยัน Note · ใช้เฉพาะขั้นที่ต้องการได้' },
+    { k: 'srow', n: 1, t: 'วิเคราะห์ Flow', who: [FSW_A], dl: [
+        ['คำสั่ง', '<code>/flow-analysis</code>'],
+        ['ระบบทำ', 'สรุป Happy path · Edge case · Pain point ของ Role จากข้อมูลใน design-brain'],
+        ['ผลลัพธ์', 'รายการจอและเคสที่ Flow ควรมี เป็นข้อความในแชท ไม่แตะไฟล์ Figma'],
+        ['ข้ามได้', 'หากรู้แล้วว่า Flow ต้องมีจออะไรบ้าง']
+      ] },
+    { k: 'srow', n: 2, t: 'วาง Flow', who: [FSW_A, ['h', 'Designer เลือก']], dl: [
+        ['คำสั่ง', '<code>/flow-draw</code>'],
+        ['ระบบทำ', '<ul><li>วาง <b>Section Label</b> และ <b>Page Label</b> (รหัสจอ + ชื่อจอ) เหนือทุกจอ</li><li>ลากเส้นพร้อม Trigger · <b>เส้นทึบ</b> ไปหน้าอื่น · <b>เส้นประ</b> อยู่หน้าเดิม</li><li>แยกเคส Validate (แดง) และ Empty (เทา) เป็นแถวใต้ Flow หลัก</li><li>ร่าง Note ใต้จอที่มีเงื่อนไข ติดป้าย <code>[AI draft - รอยืนยัน]</code></li></ul>'],
+        ['ระบบถาม', 'ลำดับจอ หากยังไม่ได้เรียงไว้'],
+        ['ระบบไม่ย้าย', 'จอหรือ Frame ที่ Designer วางไว้แล้ว']
+      ], img: { src: 'IMG_FSFLOW_SRC', alt: 'ตัวอย่าง Flow ที่วางตามโครงสร้างมาตรฐาน', cap: 'ผลลัพธ์ที่ได้ (ตัวอย่าง)' } },
+    { k: 'srow', n: 3, t: 'ตรวจ Flow', who: [FSW_A], dl: [
+        ['คำสั่ง', '<code>/flow-map</code>'],
+        ['ระบบทำ', '<ul><li>ตรวจ State ที่ขาด เส้นที่ไม่มี Trigger และจอที่เข้าถึงไม่ได้</li><li>ตรวจ <b>6 ข้อของโครงสร้าง Flow</b> เป็น Pass / Fail / N/A พร้อมตำแหน่ง</li><li>สร้างจอ State ที่ขาดในหน้า AI Draft (เฉพาะที่ Designer เลือก)</li></ul>'],
+        ['ผลลัพธ์', 'ใช้ตอบ Handoff Checklist ข้อ 3 ใน Deliver Card']
+      ] },
+    { k: 'srow', n: 4, t: 'ยืนยัน Note', who: [FSW_H], mine: true, dl: [
+        ['ดำเนินการที่', 'Note ใต้จอใน Figma'],
+        ['สิ่งที่ทำ', 'ตรวจเนื้อหา แก้ให้ตรงเงื่อนไขจริง แล้วลบป้าย <code>[AI draft - รอยืนยัน]</code> · Note ที่ยังมีป้าย = Flow ยังไม่พร้อมส่ง']
+      ] },
+
+    { k: 'h', t: 'สิ่งที่ระบบไม่ทำแทน' },
+    { k: 'nolist', items: [
+      '<b>ไม่ย้ายหรือจัดเรียง</b> จอที่ Designer วางไว้แล้ว',
+      '<b>ไม่เดาเงื่อนไขใน Note</b> · ข้อที่ไม่มีที่มาจะเขียนเป็นคำถามไว้แทน',
+      '<b>ไม่ลบป้าย AI draft</b> แทน Designer'
+    ]},
+
+    { k: 'h', t: 'คำถามที่พบบ่อย' },
+    { k: 'faq', items: [
+      { q: 'Flow ที่วาดไว้แล้วต้องแก้ตามมาตรฐานใหม่ทั้งหมดหรือไม่', a: 'ไม่ต้องแก้ย้อนหลัง ให้ปรับเมื่อกลับไปแก้ Flow นั้น หรือก่อนส่งงานรอบถัดไป' },
+      { q: 'ระบบแจ้งว่า import component ไม่ได้', a: 'ไฟล์งานยังไม่เปิดใช้ Library · Figma → Assets → Libraries → เปิดใช้ <b>[Master] DesignOps Kit</b>' },
+      { q: 'เคส Loading หรือไม่มีสิทธิ์ใช้สีอะไร', a: 'สีเทา (Empty) เหมือนเคสไม่มีข้อมูล · สีแดงใช้กับ Validate และ Error เท่านั้น' }
+    ]}
   ]
 };
 
