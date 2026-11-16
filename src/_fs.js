@@ -5,7 +5,7 @@ DATA.sec.fs = {
   docsHd: 'หัวข้อในหมวดนี้',
   docsLede: 'แนะนำให้อ่านเรียงจากซ้ายไปขวา',
   topics: [
-    { id: 'fsfile', icon: 'folder', color: 'purple', t: 'โครงสร้างไฟล์ Figma', d: 'ลำดับหน้าในไฟล์และสิ่งที่อยู่ในหน้างาน', up: '16 พ.ย. 2026' },
+    { id: 'fsfile', icon: 'folder', color: 'purple', t: 'โครงสร้างไฟล์ Figma', d: 'ลำดับหน้า · รหัสเมนู · สิ่งที่อยู่ในหน้างาน', up: '16 พ.ย. 2026' },
     { id: 'fsflow', icon: 'layers', color: 'blue', t: 'โครงสร้าง Flow', d: 'Section · Page Label · เส้น · สีแยกเคส · Note', up: '16 พ.ย. 2026' },
     { id: 'fskit', icon: 'box', color: 'green', t: 'DesignOps Kit', d: 'Library กลาง: Design QA · Deliver Kit · Flow Kit', up: '16 พ.ย. 2026' }
   ]
@@ -13,28 +13,30 @@ DATA.sec.fs = {
 
 DATA.topic.fsfile = {
   parent: 'fs', color: 'purple', icon: 'folder',
-  title: 'โครงสร้างไฟล์ Figma', tag: 'ลำดับหน้า · หน้างาน',
-  lede: 'ทุกไฟล์งานเรียงหน้าแบบเดียวกัน ผู้เปิดไฟล์จึงรู้ทันทีว่างานแต่ละเมนูอยู่ที่ไหน และอะไรส่งมอบแล้ว',
+  title: 'โครงสร้างไฟล์ Figma', tag: 'ลำดับหน้า · รหัสเมนู · หน้างาน',
+  lede: 'ทุกไฟล์งานเรียงหน้าแบบเดียวกัน ผู้เปิดไฟล์จึงรู้ทันทีว่างานแต่ละเมนูอยู่ที่ไหน',
   blocks: [
     { k: 'kv', items: [
       { l: 'ใช้เมื่อ', v: 'เริ่มไฟล์งานใหม่ หรือจัดไฟล์เดิม<b>ก่อนส่งงานให้ dev</b>' },
-      { l: 'ต้นแบบ', v: 'ไฟล์ MICA Revamp – Teacher / School Admin' }
+      { l: 'ต้นแบบ', v: 'ไฟล์ MICA Revamp – Student' }
     ]},
 
     { k: 'h', t: 'ลำดับหน้าในไฟล์' },
     { k: 'table', head: ['ลำดับ', 'หน้า', 'ใช้ทำอะไร'], rows: [
       ['1', '<b>🖼️ Cover</b>', 'หน้าปกของไฟล์'],
-      ['2', '<b>หัวหมวดตาม Role หรือ Product</b><small>เช่น 🧡 Teacher · 💜 School Admin</small>', 'หน้าคั่นหมวด ไม่มีเนื้อหา'],
-      ['3', '<b>-> ✏️ เลขเมนู ชื่อเมนู</b><small>เช่น ✏️ 3.8 ตรวจและประกาศผล</small>', 'หน้างาน 1 หน้าต่อ 1 เมนู · Flow และ Deliver Card อยู่ในหน้านี้'],
-      ['4', '<b>📐 Spec</b>', 'Spec ที่ใช้ร่วมกันหลายเมนู'],
-      ['5', '<b>🧩 Local Components · 📑 Page Components</b>', 'Component และ Page component ของไฟล์ · ตั้งชื่อ <code>_Prebuilt / หมวด / ชื่อ</code>'],
-      ['6', '<b>🗑️ Archived · 🏖️ Sandbox</b>', 'ของที่เลิกใช้แล้ว · พื้นที่ทดลอง (ไม่ใช่งานที่ส่งมอบ)']
+      ['2', '<b>ชื่อ Product - Master flow · Menu Mapping</b><small>เช่น Mica Student - Master flow</small>', 'ภาพรวม Flow ของทั้ง Product · การเทียบเมนูเดิม → ใหม่'],
+      ['3', '<b>หัวหมวดตาม Role</b><small>เช่น 🧡 Student</small>', 'หน้าคั่นหมวด ไม่มีเนื้อหา'],
+      ['4', '<b>รหัสเมนู ชื่อเมนู</b><small>เช่น ST-01 Landing page</small>', 'หัวกลุ่มเมนู · รหัส = ตัวย่อ Role + เลขเมนู'],
+      ['5', '<b>✏️ ลำดับ. ชื่อหน้า</b><small>เช่น ✏️ 2. Student Overview</small>', 'หน้างานภายใต้เมนูนั้น · Flow และ Deliver Card อยู่ในหน้านี้'],
+      ['6', '<b>🧩 Local Components · 📑 Page Components</b>', 'แยก Frame ตาม Feature เช่น Local Components · Authentication · ตั้งชื่อ component <code>_Prebuilt / หมวด / ชื่อ</code>'],
+      ['7', '<b>Design Space - ชื่อ Designer</b>', 'พื้นที่ทำงานส่วนตัว 1 หน้าต่อ 1 คน (ไม่ใช่งานที่ส่งมอบ)'],
+      ['8', '<b>🗑️ Archived</b>', 'ของที่เลิกใช้แล้ว']
     ]},
-    { k: 'note', t: '<b>หน้าที่ขึ้นต้นด้วย <code>-></code></b> คือหน้าย่อยของหัวหมวดด้านบน ช่วยให้รายชื่อหน้าใน Figma อ่านเป็นกลุ่มได้' },
+    { k: 'note', t: '<b>หน้าใต้หัวหมวดให้เว้นวรรคหน้าชื่อ</b> เพื่อให้รายชื่อหน้าใน Figma อ่านเป็นกลุ่ม · หน้าชื่อ <code>---</code> ใช้คั่นระหว่างกลุ่มเมนู' },
 
     { k: 'h', t: 'ในหน้างาน', d: 'หน้า ✏️ ของแต่ละเมนู' },
     { k: 'table', head: ['องค์ประกอบ', 'กติกา'], rows: [
-      ['<b>Section</b>', '1 Flow ย่อย = 1 Section · เริ่มจาก Section Overview (Flow หลัก) แล้วตามด้วย Section รายละเอียด'],
+      ['<b>Section</b>', '1 Flow = 1 Section ตั้งชื่อ <code>ชื่อ Flow · Role</code> เช่น Identity Verification · Student'],
       ['<b>หน้าจอ</b>', 'เป็น Instance ของ Page component เสมอ ไม่ห่อด้วย Frame และไม่แคปภาพมาวาง'],
       ['<b>Deliver Card</b>', 'วางเหนือ Section ที่ส่งมอบ 1 ใบต่อ 1 งาน · ดูหมวด Deliver to Dev'],
       ['<b>Ready for dev</b>', 'Section ที่ส่งมอบแล้ว กด Mark as ready for dev ใน Dev Mode']
