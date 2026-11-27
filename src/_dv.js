@@ -104,9 +104,12 @@ DATA.topic.dvhow = {
 
     { k: 'srow', n: 7, t: 'เปลี่ยน Status', who: [['h', 'Designer กด']], mine: true, dl: [
         ['ดำเนินการที่', 'เลือก Deliver Card → แผงขวา → ค่า Status · และ Mark as ready for dev ที่ Section ใน Dev Mode'],
-        ['การเลือก', '<b>Ready for Dev</b> dev เริ่มงานได้<br><b>Changes Requested</b> มีรายการต้องแก้<br><b>In Review</b> รอตรวจทาน<br><b>Draft</b> ระหว่างดำเนินการ']
+        ['การเลือก', '<b>Ready for Dev</b> ส่งมอบแล้ว dev เริ่มพัฒนาได้<br><b>Changes Requested</b> ต้องแก้ไขตาม Feedback ก่อนส่งมอบอีกครั้ง<br><b>In Review</b> รอรีวิวภายในทีม<br><b>Draft</b> อยู่ระหว่างออกแบบ']
       ], extra: '<div class="snote">หากจำเป็นต้องส่งทั้งที่มีรายการค้าง ให้ระบุเหตุผลในข้อนั้น และเขียนใน Notes</div>',
       img: { src: 'IMG_DVSTATUS_SRC', alt: 'Deliver Card 4 สถานะ Draft, Ready for Dev, In Review และ Changes Requested', cap: 'Status 4 แบบ · การ์ดใหม่เริ่มที่ Draft' } },
+
+    { k: 'h', t: 'หลังกด Ready for Dev', d: 'ขั้นสุดท้ายของ process ที่ระบบไม่ได้ทำให้' },
+    { k: 'note', t: '<b>แจ้ง dev</b> พร้อมลิงก์ Section ทาง Slack · /deliver-kit ไม่ได้ส่งข้อความนี้ให้ Designer แจ้งเอง' },
 
     { k: 'h', t: 'สิ่งที่ระบบไม่ทำแทน', d: 'Deliver Card คือการยืนยันของ Designer ระบบจึงไม่ดำเนินการแทน' },
     { k: 'nolist', items: [
@@ -126,7 +129,7 @@ DATA.topic.dvhow = {
 
     { k: 'h', t: 'คำถามที่พบบ่อย' },
     { k: 'faq', items: [
-      { q: 'ต้องใช้กับทุก feature หรือไม่', a: 'ยังไม่บังคับในช่วงทดลองใช้ แนะนำให้ทดลองกับงาน 1 ชิ้นในรอบนี้และแจ้งปัญหาที่พบ' },
+      { q: 'ต้องใช้กับทุก feature หรือไม่', a: 'ใช้ทุกครั้งก่อนส่ง dev กับทุกงานที่ส่งให้ dev เริ่มพัฒนา รวมถึงงานแก้ไขรอบถัดไป (เพิ่มเลขรอบที่ในการ์ดเดิม) · 1 การ์ดต่อ 1 งาน วางเหนือ Section ของงานที่ส่งมอบ' },
       { q: 'กลับมาทำต่อหลังปิด chat ได้หรือไม่', a: 'ได้ พิมพ์ <code>/deliver-kit</code> พร้อมลิงก์เดิม ระบบจะทำต่อจากขั้นที่ค้างตาม Deliver Card' },
       { q: 'ควรแนบลิงก์ทั้งไฟล์หรือไม่', a: 'ไม่ควร ให้แนบเฉพาะ page หรือ frame ของงานรอบนี้ การแนบทั้งไฟล์ทำให้ระบบตรวจหน้าเก่าและหน้าทดลองด้วย ผลจึงคลาดเคลื่อนและใช้เวลานาน' },
       { q: 'หน้างานเป็น instance ของ component จากหน้าอื่น', a: 'ระบบตรวจที่ master component และระบุหน้าที่ตรวจ · แก้ไขที่ master' },
