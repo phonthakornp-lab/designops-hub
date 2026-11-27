@@ -145,7 +145,7 @@ DATA.topic.dvcl = {
     { k: 'table', head: ['#', 'ข้อ', 'เกณฑ์'], rows: [
       ['1', '<b>ใช้ Design System ครบถ้วน</b>', 'ไม่มี Detached component หรือ Hardcoded value<small>ผ่าน Design Audit</small>'],
       ['2', '<b>ออกแบบครบทุก Data state</b>', 'Empty · Partial data · Loading · Error<small>รวมถึงปุ่มที่ต้องซ่อนหรือปิดใช้งาน</small>'],
-      ['3', '<b>วาง Flow ตามโครงสร้างมาตรฐาน</b>', 'หน้าจอเป็น Instance ของ Page component · มี Section Label และ Page Label · แยกเคส Validate / Empty ออกจาก Flow หลัก'],
+      ['3', '<b>วาง Flow ตามโครงสร้างมาตรฐาน</b>', 'หน้าจอเป็น Instance ของ Page component · แยก Section ตาม Flow ย่อย พร้อม Section Label และ Page Label<small>Solid = เปลี่ยนหน้า · Dash = หน้าเดิม</small>'],
       ['4', '<b>ครอบคลุมทุก Breakpoint ใน Scope</b>', 'ระบุ Breakpoint ที่อยู่นอก Scope<small>Mobile app ต้องไม่ถูก System bar บดบัง (Safe area)</small>'],
       ['5', '<b>มี Annotation note ใต้หน้าจอที่มีเงื่อนไขเพิ่มเติม</b>', 'เงื่อนไขการแสดงผล · Max length · ลำดับ Dialog<small>สิ่งที่ตั้งใจไม่แสดงต้องระบุว่า "ไม่แสดง"</small>']
     ]},
